@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5f1">
+  <meta name="description" content="Небольшой подарок для самого родного человека.">
+  <title>Мамочке — с любовью</title>
+  <style>
+    :root {
+      --paper: #f8f5f1;
+      --paper-deep: #f0e9e9;
+      --ink: #34283a;
+      --muted: #756879;
+      --purple: #76527f;
+      --purple-dark: #4c3558;
+      --lilac: #d9c9df;
+      --line: rgba(91, 67, 99, .18);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--sans); font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: absolute; z-index: 5; top: 0; left: 0; width: 100%;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 26px clamp(22px, 6vw, 88px); color: var(--purple-dark);
+    }
+    .brand { font: 18px var(--serif); letter-spacing: .04em; }
+    .topbar nav { display: flex; gap: 27px; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+    .topbar nav a { text-decoration: none; opacity: .78; transition: opacity .2s; }
+    .topbar nav a:hover { opacity: 1; }
+    .hero {
+      min-height: min(850px, 100svh); position: relative; overflow: hidden;
+      display: grid; grid-template-columns: 1.03fr .97fr; align-items: center;
+      padding: 125px clamp(24px, 9vw, 140px) 85px; gap: clamp(35px, 7vw, 100px);
+      background:
+        radial-gradient(ellipse at 9% 12%, rgba(216,199,223,.36), transparent 33%),
+        radial-gradient(ellipse at 90% 85%, rgba(224,211,219,.52), transparent 32%),
+        var(--paper);
+    }
+    .hero-copy { position: relative; z-index: 2; max-width: 570px; }
+    .eyebrow {
+      color: var(--purple); font-size: 11px; letter-spacing: .22em;
+      text-transform: uppercase; margin: 0 0 24px;
+    }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h1 { font-size: clamp(48px, 6.4vw, 86px); line-height: .99; letter-spacing: -.045em; margin: 0; color: var(--purple-dark); }
+    .hero-copy .intro { margin: 28px 0 0; color: var(--muted); font: 18px/1.7 var(--serif); max-width: 390px; }
+    .text-link {
+      display: inline-flex; align-items: center; gap: 15px; margin-top: 37px;
+      color: var(--purple-dark); text-decoration: none; font-size: 12px;
+      letter-spacing: .12em; text-transform: uppercase;
+      border-bottom: 1px solid #aa95b1; padding-bottom: 10px;
+    }
+    .text-link span { font-size: 19px; line-height: 10px; transition: transform .2s; }
+    .text-link:hover span { transform: translateY(4px); }
+    .hero-photo-wrap { position: relative; width: min(100%, 440px); justify-self: center; }
+    .hero-photo {
+      width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 38%;
+      display: block; border-radius: 48% 48% 3px 3px; position: relative; z-index: 1;
+      box-shadow: 0 24px 65px rgba(67, 47, 73, .13);
+    }
+    .photo-note {
+      position: absolute; z-index: 2; right: -27px; bottom: 34px;
+      background: rgba(248,245,241,.94); padding: 15px 19px;
+      color: var(--purple-dark); font: italic 17px var(--serif);
+      box-shadow: 0 8px 30px rgba(67,47,73,.08);
+    }
+    .orchid {
+      position: absolute; width: 190px; height: 230px; color: #92749d;
+      opacity: .78; pointer-events: none;
+    }
+    .orchid.one { left: -47px; bottom: -50px; transform: rotate(-17deg); }
+    .orchid.two { right: -58px; top: 90px; width: 145px; opacity: .42; transform: rotate(20deg); }
+    .section { padding: 115px clamp(24px, 9vw, 140px); }
+    .section-heading { max-width: 620px; margin: 0 auto 55px; text-align: center; }
+    .section-heading .eyebrow { margin-bottom: 16px; }
+    h2 { font-size: clamp(38px, 5vw, 58px); line-height: 1.05; color: var(--purple-dark); margin: 0; letter-spacing: -.025em; }
+    .section-heading p { color: var(--muted); font: 17px/1.7 var(--serif); margin: 19px auto 0; max-width: 500px; }
+    .desserts { background: #f1ebef; position: relative; overflow: hidden; }
+    .dessert-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 70px; gap: 18px; max-width: 1120px; margin: auto;
+    }
+    .photo-card { position: relative; overflow: hidden; background: #e6dce7; cursor: zoom-in; }
+    .photo-card img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+    .photo-card:hover img { transform: scale(1.035); }
+    .dessert-grid .photo-card:nth-child(1) { grid-column: 1 / 5; grid-row: 1 / 5; }
+    .dessert-grid .photo-card:nth-child(2) { grid-column: 5 / 9; grid-row: 1 / 4; }
+    .dessert-grid .photo-card:nth-child(3) { grid-column: 9 / 13; grid-row: 1 / 5; }
+    .dessert-grid .photo-card:nth-child(4) { grid-column: 2 / 7; grid-row: 5 / 9; }
+    .dessert-grid .photo-card:nth-child(5) { grid-column: 7 / 12; grid-row: 4 / 9; }
+    .caption { max-width: 1120px; margin: 27px auto 0; color: var(--muted); font: italic 15px var(--serif); text-align: right; }
+    .thought {
+      display: grid; grid-template-columns: .8fr 1.2fr; gap: 9vw; align-items: center;
+      background: var(--paper); position: relative;
+    }
+    .thought-art { min-height: 360px; position: relative; display: grid; place-items: center; }
+    .thought-art img { width: min(100%, 350px); aspect-ratio: 4/5; object-fit: cover; border-radius: 48% 48% 2px 2px; }
+    .thought-copy { max-width: 560px; }
+    .thought-copy h2 { margin-bottom: 24px; }
+    .thought-copy p { color: var(--muted); font: 18px/1.85 var(--serif); margin: 0; }
+    .memories { background: #f1ebef; }
+    .memory-grid { columns: 3 230px; column-gap: 18px; max-width: 1120px; margin: auto; }
+    .memory-grid .photo-card { break-inside: avoid; margin: 0 0 18px; cursor: zoom-in; }
+    .memory-grid .photo-card img { height: auto; object-fit: contain; }
+    .memory-grid .photo-card:nth-child(3n+1) img { aspect-ratio: 4/5; }
+    .memory-grid .photo-card:nth-child(3n+2) img { aspect-ratio: 5/4; }
+    .memory-grid .photo-card:nth-child(3n) img { aspect-ratio: 4/5; }
+    .letter {
+      position: relative; overflow: hidden; padding: 125px 24px 140px;
+      background: radial-gradient(ellipse at 50% 0%, #eee4ef 0, transparent 55%), var(--paper);
+    }
+    .letter-card {
+      max-width: 790px; margin: auto; padding: clamp(35px, 7vw, 76px);
+      background: rgba(255,255,255,.62); border: 1px solid rgba(118,82,127,.17);
+      box-shadow: 0 25px 80px rgba(75,53,88,.07); position: relative; z-index: 1;
+    }
+    .letter-card:before, .letter-card:after {
+      content: ""; position: absolute; width: 80px; height: 1px; background: #bca9c3; top: 28px;
+    }
+    .letter-card:before { left: 28px; } .letter-card:after { right: 28px; }
+    .letter h2 { text-align: center; font-size: clamp(39px, 5vw, 57px); margin-bottom: 35px; }
+    .letter-body { font: 17px/1.95 var(--serif); color: #514656; }
+    .letter-body p { margin: 0 0 19px; }
+    .letter-body p:last-child { margin-bottom: 0; }
+    .letter-sign { text-align: right; color: var(--purple); font: italic 20px var(--serif); margin-top: 32px; }
+    footer { padding: 28px 24px 35px; text-align: center; color: #887b8c; font: italic 14px var(--serif); background: #f1ebef; }
+    .footer-orchid { display: block; width: 65px; height: 70px; margin: 0 auto 9px; color: #94769e; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center;
+      padding: 24px; background: rgba(30,20,34,.88); cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(94vw, 1100px); max-height: 88svh; object-fit: contain; box-shadow: 0 20px 70px #0005; }
+    .close-lightbox { position: absolute; top: 18px; right: 24px; border: 0; background: transparent; color: white; font: 32px var(--sans); cursor: pointer; }
+    @media (max-width: 760px) {
+      .topbar { padding: 19px 21px; }
+      .topbar nav { gap: 13px; font-size: 10px; }
+      .brand { font-size: 16px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; padding: 125px 25px 75px; gap: 45px; }
+      .hero-copy { text-align: center; margin: auto; }
+      .hero-copy .intro { margin-left: auto; margin-right: auto; font-size: 17px; }
+      h1 { font-size: clamp(49px, 13vw, 72px); }
+      .hero-photo-wrap { width: min(76%, 340px); }
+      .photo-note { right: -20px; bottom: 22px; font-size: 15px; }
+      .orchid.one { width: 125px; left: -35px; bottom: -35px; }
+      .orchid.two { width: 100px; right: -34px; top: 50px; }
+      .section { padding: 83px 20px; }
+      .section-heading { margin-bottom: 35px; }
+      .section-heading p { font-size: 16px; }
+      .dessert-grid { grid-auto-rows: 43px; gap: 9px; }
+      .dessert-grid .photo-card:nth-child(1) { grid-column: 1 / 7; grid-row: 1 / 5; }
+      .dessert-grid .photo-card:nth-child(2) { grid-column: 7 / 13; grid-row: 1 / 4; }
+      .dessert-grid .photo-card:nth-child(3) { grid-column: 1 / 7; grid-row: 5 / 9; }
+      .dessert-grid .photo-card:nth-child(4) { grid-column: 7 / 13; grid-row: 4 / 8; }
+      .dessert-grid .photo-card:nth-child(5) { grid-column: 3 / 11; grid-row: 9 / 13; }
+      .caption { font-size: 13px; margin-top: 17px; }
+      .thought { grid-template-columns: 1fr; gap: 35px; }
+      .thought-art { min-height: 0; }
+      .thought-art img { width: min(75%, 300px); }
+      .thought-copy { text-align: center; margin: auto; }
+      .thought-copy p { font-size: 17px; }
+      .memory-grid { columns: 2 135px; column-gap: 9px; }
+      .memory-grid .photo-card { margin-bottom: 9px; }
+      .letter { padding: 83px 17px 95px; }
+      .letter-card { padding: 48px 23px 36px; }
+      .letter-body { font-size: 16px; line-height: 1.8; }
+      .letter-card:before { left: 15px; } .letter-card:after { right: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">С любовью</div>
+    <nav aria-label="Навигация">
+      <a href="#desserts">Твоё творчество</a>
+      <a href="#memories">Наши моменты</a>
+      <a href="#letter">Письмо</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Небольшой подарок для тебя</p>
+        <h1>Мамочка,<br>с днём рождения!</h1>
+        <p class="intro">Я собрала здесь немного того, что очень люблю: твои работы, наши фотографии и самые тёплые слова.</p>
+        <a class="text-link" href="#desserts">Посмотреть <span>↓</span></a>
+      </div>
+      <div class="hero-photo-wrap reveal">
+        <img class="hero-photo" src="images/photo-07.jpg" alt="Мы вместе" fetchpriority="high">
+        <div class="photo-note">Самому родному человеку</div>
+        <svg class="orchid one" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M92 205 C85 155 108 112 139 70"/>
+            <path d="M104 163 C68 152 51 164 39 187 C70 192 91 183 104 163Z" fill="#d9c9df" fill-opacity=".45"/>
+            <path d="M118 131 C144 129 158 142 163 161 C139 164 123 151 118 131Z" fill="#d9c9df" fill-opacity=".45"/>
+            <path d="M136 77 C116 61 117 38 139 18 C160 40 158 60 136 77Z" fill="#cbb4d4" fill-opacity=".55"/>
+            <path d="M137 77 C112 80 94 65 96 39 C122 36 137 52 137 77Z" fill="#d9c9df" fill-opacity=".65"/>
+            <path d="M137 77 C151 52 173 51 179 75 C165 95 147 96 137 77Z" fill="#d9c9df" fill-opacity=".65"/>
+            <path d="M137 77 C147 95 139 115 118 119 C105 98 115 81 137 77Z" fill="#b99ac7" fill-opacity=".55"/>
+            <path d="M137 77 C119 92 99 88 88 68 C105 49 126 55 137 77Z" fill="#cbb4d4" fill-opacity=".55"/>
+            <circle cx="137" cy="77" r="8" fill="#8d6899"/>
+            <path d="M137 85 C129 98 132 108 143 111 C153 100 149 89 137 85Z" fill="#9c75a6"/>
+            <path d="M139 19 C145 8 151 4 158 2"/>
+          </g>
+        </svg>
+        <svg class="orchid two" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M80 214 C93 160 71 112 42 73"/>
+            <path d="M73 174 C39 164 23 177 18 198 C44 201 64 191 73 174Z" fill="#d9c9df" fill-opacity=".5"/>
+            <path d="M55 90 C29 93 13 77 19 51 C44 45 60 62 55 90Z" fill="#d9c9df" fill-opacity=".6"/>
+            <path d="M55 90 C44 63 55 42 80 38 C91 62 78 82 55 90Z" fill="#cbb4d4" fill-opacity=".55"/>
+            <path d="M55 90 C75 73 96 81 101 105 C81 120 62 111 55 90Z" fill="#d9c9df" fill-opacity=".6"/>
+            <path d="M55 90 C54 115 35 128 14 114 C14 89 33 79 55 90Z" fill="#b99ac7" fill-opacity=".55"/>
+            <circle cx="55" cy="90" r="8" fill="#8d6899"/>
+            <path d="M55 97 C43 105 44 117 55 123 C68 115 67 103 55 97Z" fill="#9c75a6"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section desserts" id="desserts">
+      <div class="section-heading reveal">
+        <p class="eyebrow">То, что ты создаёшь</p>
+        <h2>В твоих руках —<br>настоящая красота</h2>
+        <p>Мне очень нравится смотреть на то, что ты делаешь. Кажется, в каждой такой работе есть частичка твоего старания и любви.</p>
+      </div>
+      <div class="dessert-grid reveal">
+        <button class="photo-card" type="button" aria-label="Открыть фотографию десерта"><img src="images/photo-01.jpg" alt="Мамины десерты" loading="lazy"></button>
+        <button class="photo-card" type="button" aria-label="Открыть фотографию десерта"><img src="images/photo-02.jpg" alt="Мамины десерты" loading="lazy"></button>
+        <button class="photo-card" type="button" aria-label="Открыть фотографию десерта"><img src="images/photo-03.jpg" alt="Мамины десерты" loading="lazy"></button>
+        <button class="photo-card" type="button" aria-label="Открыть фотографию десерта"><img src="images/photo-04.jpg" alt="Мамины десерты" loading="lazy"></button>
+        <button class="photo-card" type="button" aria-label="Открыть фотографию десерта"><img src="images/photo-05.jpg" alt="Мамины десерты" loading="lazy"></button>
+      </div>
+      <p class="caption">И это только малая часть того, что ты умеешь.</p>
+    </section>
+
+    <section class="section thought">
+      <div class="thought-art reveal">
+        <img src="images/photo-13.jpg" alt="Наша семья" loading="lazy">
+        <svg class="orchid one" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+            <path d="M92 210 C80 155 104 105 135 65"/>
+            <path d="M135 70 C111 50 118 25 139 9 C160 30 157 52 135 70Z" fill="#d9c9df" fill-opacity=".6"/>
+            <path d="M135 70 C108 80 91 64 94 40 C118 28 135 45 135 70Z" fill="#cbb4d4" fill-opacity=".6"/>
+            <path d="M135 70 C155 48 176 52 180 77 C161 96 144 91 135 70Z" fill="#d9c9df" fill-opacity=".6"/>
+            <path d="M135 70 C151 94 139 112 118 116 C104 96 114 77 135 70Z" fill="#b99ac7" fill-opacity=".6"/>
+            <circle cx="135" cy="70" r="8" fill="#8d6899"/>
+          </g>
+        </svg>
+      </div>
+      <div class="thought-copy reveal">
+        <p class="eyebrow">Самое главное</p>
+        <h2>Мне очень повезло,<br>что ты моя мама</h2>
+        <p>Сколько бы ни было вокруг красивых вещей, самые ценные для меня — это наши общие моменты. Те самые обычные дни, разговоры и воспоминания, к которым всегда приятно возвращаться.</p>
+      </div>
+    </section>
+
+    <section class="section memories" id="memories">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Наш маленький фотоальбом</p>
+        <h2>Моменты, которые<br>хочется сохранить</h2>
+        <p>Люблю пересматривать эти фотографии и вспоминать, как хорошо нам вместе.</p>
+      </div>
+      <div class="memory-grid reveal">
+        <button class="photo-card" type="button" aria-label="Открыть семейную фотографию"><img src="images/photo-06.jpg" alt="Семейная фотография" loading="lazy"></button>
+        <button class="photo-card" type="button" aria-label="Открыть семейную фотографию"><img src="images/photo-07.jpg" alt="Мы вместе" loading="lazy"></button>
+        <button class="photo-card" type="button" aria-label="Открыть семейную фотографию"><img src="images/photo-08.jpg" alt="Мы вместе" loading="lazy"></button>
+        <button class="photo-card" type="button" aria-label="Открыть семейную фотографию"><img src="images/photo-09.jpg" alt="Семейная фотография" loading="lazy"></button>
+        <button class="photo-card" type="button" aria-label="Открыть семейную фотографию"><img src="images/photo-10.jpg" alt="Семейная фотография" loading="lazy"></button>
+        <button class="photo-card" type="button" aria-label="Открыть семейную фотографию"><img src="images/photo-11.jpg" alt="Семейная фотография" loading="lazy"></button>
+        <button class="photo-card" type="button" aria-label="Открыть семейную фотографию"><img src="images/photo-12.jpg" alt="Мы вместе" loading="lazy"></button>
+        <button class="photo-card" type="button" aria-label="Открыть семейную фотографию"><img src="images/photo-13.jpg" alt="Наша семья" loading="lazy"></button>
+      </div>
+    </section>
+
+    <section class="letter" id="letter">
+      <div class="letter-card reveal">
+        <p class="eyebrow" style="text-align:center">От всего сердца</p>
+        <h2>Для тебя, мамочка</h2>
+        <div class="letter-body">
+          <p>Мамочка, с днём рождения!</p>
+          <p>Я хочу, чтобы ты знала, как сильно я тебя люблю и как сильно ценю всё, что ты для меня делаешь. Я нечасто говорю тебе об этом, но я правда очень благодарна, что именно ты моя мама.</p>
+          <p>Спасибо тебе за твою заботу, терпение, поддержку и за то, что ты всегда стараешься сделать нашу жизнь лучше. За все объятия, разговоры, советы, переживания и даже за те маленькие бытовые вещи, которые иногда кажутся обычными, но на самом деле значат для меня очень много.</p>
+          <p>Я очень восхищаюсь тобой. Тем, сколько всего ты успеваешь, как много вкладываешь в своё дело и с какой любовью создаёшь такую красоту своими руками. Мне хочется, чтобы ты сама чаще замечала, какая ты замечательная, и гордилась собой так же, как горжусь тобой я.</p>
+          <p>Я желаю тебе побольше счастливых дней, приятных неожиданностей, спокойствия, вдохновения и исполнения самых заветных желаний. Чтобы ты меньше уставала, чаще улыбалась, находила время для себя и всегда чувствовала, как сильно тебя любят.</p>
+          <p>Для меня ты всегда будешь самым родным и близким человеком, к которому хочется прийти за советом, поддержкой или просто обняться.</p>
+          <p>Спасибо за всё, мамочка. Я очень тебя люблю и хочу, чтобы ты была самой счастливой! ❤️</p>
+        </div>
+        <div class="letter-sign">Крепко обнимаю</div>
+      </div>
+      <svg class="orchid one" style="left:auto;right:-20px;bottom:-45px;width:180px" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <path d="M90 210 C82 160 105 110 139 70"/>
+          <path d="M139 70 C116 50 120 25 141 8 C163 31 160 53 139 70Z" fill="#d9c9df" fill-opacity=".55"/>
+          <path d="M139 70 C111 79 95 63 98 39 C122 28 139 46 139 70Z" fill="#cbb4d4" fill-opacity=".65"/>
+          <path d="M139 70 C159 49 179 54 182 79 C164 96 147 92 139 70Z" fill="#d9c9df" fill-opacity=".65"/>
+          <path d="M139 70 C154 94 141 112 120 116 C107 96 117 78 139 70Z" fill="#b99ac7" fill-opacity=".6"/>
+          <circle cx="139" cy="70" r="8" fill="#8d6899"/>
+        </g>
+      </svg>
+    </section>
+  </main>
+
+  <footer>
+    <svg class="footer-orchid" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+        <path d="M50 94 C45 70 53 48 66 29"/>
+        <path d="M50 53 C31 46 25 31 39 17 C55 25 59 40 50 53Z" fill="#d9c9df" fill-opacity=".65"/>
+        <path d="M50 53 C49 31 63 20 80 29 C79 48 66 57 50 53Z" fill="#cbb4d4" fill-opacity=".65"/>
+        <path d="M50 53 C68 43 82 51 81 68 C63 77 51 68 50 53Z" fill="#d9c9df" fill-opacity=".65"/>
+        <path d="M50 53 C48 72 33 80 20 68 C24 50 38 44 50 53Z" fill="#b99ac7" fill-opacity=".65"/>
+        <circle cx="50" cy="53" r="5" fill="#8d6899"/>
+      </g>
+    </svg>
+    Сделано с любовью
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <button class="close-lightbox" type="button" aria-label="Закрыть">×</button>
+    <img src="" alt="">
+  </div>
+
+  <script>
+    // Плавное появление разделов при прокрутке.
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Увеличение фотографий по нажатию.
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = lightbox.querySelector('img');
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      lightboxImage.src = '';
+    }
+    document.querySelectorAll('.photo-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const image = card.querySelector('img');
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox || event.target.closest('.close-lightbox')) closeLightbox();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
